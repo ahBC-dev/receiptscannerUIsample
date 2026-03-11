@@ -1,14 +1,37 @@
-import { ScreenContent } from 'components/ScreenContent';
+import { useEffect } from 'react';
+import { Platform } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { NavigationContainer } from '@react-navigation/native';
+import { RootNavigator } from './src/navigation/RootNavigator';
+// import * as NavigationBar from 'expo-navigation-bar';
 
 import './global.css';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 export default function App() {
+  useEffect(() => {
+    /* 
+    if (Platform.OS === 'android') {
+      const enableImmersive = async () => {
+        try {
+          await NavigationBar.setVisibilityAsync('hidden');
+          await NavigationBar.setBehaviorAsync('overlay-swipe');
+        } catch (e) {
+          console.log('Error setting navigation bar:', e);
+        }
+      };
+
+      enableImmersive();
+    }
+    */
+  }, []);
+
   return (
     <SafeAreaProvider>
-      <ScreenContent title="Home" path="App.tsx"></ScreenContent>
-      <StatusBar style="auto" />
+      <NavigationContainer>
+        <RootNavigator />
+      </NavigationContainer>
+      <StatusBar style="light" />
     </SafeAreaProvider>
   );
 }
